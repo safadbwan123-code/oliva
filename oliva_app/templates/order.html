@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block c %}
+<div class="top"><div><h1>Order {{ o.order_id }}</h1><p class="sub">{{ o.tbl }} · served by {{ o.server }} · {{ o.order_date|fmt }} {{ o.order_time|fmt }} · <span class="chip {{ o.status|lower }}">{{ o.status }}</span></p></div>
+<a class="btn ghost" href="{{ url_for('edit', n='orders', i=o.order_id) }}">Edit details</a></div>
+<div class="wrap"><table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Line total</th><th></th></tr></thead><tbody>
+{% for it in items %}<tr><td>{{ it.name }}</td><td>{{ it.quantity }}</td><td>EGP {{ '%.2f'|format(it.unit_price) }}</td><td>EGP {{ '%.2f'|format(it.line) }}</td>
+<td><form method="post" action="{{ url_for('remove_item', i=o.order_id, it=it.item_id) }}"><button class="link">Remove</button></form></td></tr>
+{% else %}<tr><td colspan="5">No items yet. Add the first plate below.</td></tr>{% endfor %}</tbody></table></div>
+<p class="total">Total EGP {{ '%.2f'|format(o.total_amount) }}</p>
+<form method="post" action="{{ url_for('add_item', i=o.order_id) }}" class="bar"><select name="item_id">{% for m in menu %}<option value="{{ m.item_id }}">{{ m.name }} - EGP {{ '%.2f'|format(m.price) }}</option>{% endfor %}</select>
+<input name="quantity" type="number" min="1" value="1" style="max-width:90px"><button class="btn">Add item</button></form>
+<a href="{{ url_for('lst', n='orders') }}">Back to orders</a>{% endblock %}
