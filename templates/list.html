@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block c %}
+<div class="top"><div><h1>{{ e.title }}</h1><p class="sub">{{ e.sub }}</p></div><a class="btn" href="{{ url_for('new', n=n) }}">+ Add</a></div>
+<div class="stats">{% for st in e.stats %}<div class="stat {{ 'dark' if loop.first }}"><b>{{ stats[loop.index0] }}</b><span>{{ st[0] }}</span></div>{% endfor %}</div>
+<form class="bar"><input name="s" value="{{ s }}" placeholder="Search {{ e.title|lower }}..."><button class="btn">Search</button></form>
+<div class="wrap"><table><thead><tr>{% for c in e.cols %}<th>{{ c[1] }}</th>{% endfor %}<th></th></tr></thead><tbody>
+{% for r in rows %}<tr>{% for c in e.cols %}<td>{% if c[0]=='status' %}<span class="chip {{ r.status|lower }}">{{ r.status }}</span>{% elif c[0] in ['total_amount','price'] %}EGP {{ '%.2f'|format(r[c[0]]) }}{% else %}{{ r[c[0]]|fmt }}{% endif %}</td>{% endfor %}
+<td><a href="{{ url_for('order_detail', i=r[e.pk]) if n=='orders' else url_for('edit', n=n, i=r[e.pk]) }}">Edit</a></td></tr>
+{% else %}<tr><td colspan="9">Nothing here yet. Add the first record.</td></tr>{% endfor %}</tbody></table></div>
+<p class="foot">{{ rows|length }} records</p>{% endblock %}
