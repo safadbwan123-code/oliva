@@ -1,74 +1,304 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oliva - Mediterranean restaurant</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-<style>
-  #menu .dishes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,408px));justify-content:space-between;gap:32px 24px;align-items:start}
-  #menu .dish{width:100%;max-width:408px;min-height:455px;display:flex;flex-direction:column}
-  .dish img.dish-img,.dish .ph{width:100%;height:294px;object-fit:cover;border-radius:2px;display:block;margin-bottom:14px}
-  .dish .dl{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-  .dish .dl b{font-family:'Inter',sans-serif;font-size:15px;font-weight:500;color:#1b241f}
-  .dish .dl span{font-family:'Inter',sans-serif;font-size:13.5px;white-space:nowrap;color:#1b241f}
-  .dish p{margin:6px 0 0;font-family:'Inter',sans-serif;font-size:13px;line-height:1.5;opacity:.75;color:#1b241f}
-  .hero .plate img{width:100%;height:100%;object-fit:cover;border-radius:4px;display:block}
-  @media (max-width:1100px){
-    #menu .dishes-grid{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch}
-    #menu .dish{max-width:100%;min-height:auto}
-  }
-  @media (max-width:650px){
-    #menu .dishes-grid{grid-template-columns:1fr}
-  }
-  .band-split{background:#1f382b;color:#f5f2e9;padding:64px 7%}
-  .band-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.05fr 0.95fr;gap:48px;align-items:center}
-  .band-kicker{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:14px}
-  .band-split h2{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,5vw,65px);line-height:1.05;font-weight:500;margin:0 0 18px;color:#f5f2e9}
-  .band-lead{font-family:'Inter',sans-serif;font-size:16px;font-weight:500;margin:0 0 14px;color:#f5f2e9}
-  .band-copy{font-family:'Inter',sans-serif;font-size:15px;line-height:1.55;opacity:.88;max-width:510px;margin:0 0 24px}
-  .band-link{display:inline-flex;align-items:center;gap:6px;color:#f5f2e9;text-decoration:none;font-family:'Inter',sans-serif;font-size:14px;font-weight:500;border-bottom:1px solid rgba(245,242,233,.45);padding-bottom:4px}
-  .band-link:hover{border-color:#f5f2e9}
-  .band-media img{width:100%;max-width:588px;height:510px;object-fit:cover;display:block;margin-left:auto;border-radius:2px}
-  @media (max-width:900px){
-    .band-inner{grid-template-columns:1fr;gap:28px}
-    .band-media img{height:320px;margin:0 auto}
-  }
-</style></head><body class="pub">
-<header class="nav"><a class="logo dark" href="#">oliva</a><nav><a href="#menu">Menu</a><a href="#reserve">Reserve</a><a href="#visit">Visit us</a></nav><a class="btn" href="{{ url_for('login') }}">Staff login</a></header>
-<section class="hero"><div><h1>Good food.<br>Better company.</h1><p>A little Mediterranean soul, right in the heart of the city. Gather around for honest food and moments that linger.</p>
-<a class="btn" href="#menu">Explore our menu</a> <a class="btn ghost" href="#reserve">Book a table</a></div><div class="plate"><img src="{{ url_for('static', filename='images/Burrata with heirloom tomatoes.png') }}" alt="Burrata with heirloom tomatoes"></div></section>
-<div class="strip"><i>Rooted in the Mediterranean</i><span>Seasonal and local</span><span>Made from scratch</span><span>Always welcoming</span></div>
-<section id="menu" class="sec"><h2>A season worth savoring.</h2>
-<div class="dishes-grid">
-{% set jpeg_dishes = ['Olive oil cake', 'Vanilla panna cotta'] %}
-{% for cat, items in menu.items() if items %}{% for i in items %}
-<div class="dish">
-  {% set ext = '.jpeg' if i.name in jpeg_dishes else '.png' %}
-  {% set img_name = i.image_url if i.image_url is defined and i.image_url else (i.name ~ ext) %}
-  <img class="dish-img" src="{{ url_for('static', filename='images/' ~ img_name) }}" alt="{{ i.name }}">
-  <div class="dl"><b>{{ i.name }}</b><span>EGP {{ '%.0f'|format(i.price) }}</span></div>
-  <p>{{ i.description }}</p>
-</div>
-{% endfor %}{% endfor %}
-</div></section>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Oliva - Mediterranean restaurant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
-<section class="band-split">
-  <div class="band-inner">
-    <div>
-      <div class="band-kicker">A PLACE AT OUR TABLE</div>
-      <h2>Some things are better shared.</h2>
-      <p class="band-lead">Long lunches. One more glass. A table that always has room.</p>
-      <p class="band-copy">At Oliva, we bring the easy generosity of the Mediterranean to your neighborhood — with seasonal plates, thoughtful wines, and a genuine love of looking after people.</p>
-      <a class="band-link" href="#reserve">Get to know us &#8599;</a>
-    </div>
-    <div class="band-media">
-      <img src="{{ url_for('static', filename='images/Sunlit restaurant interior.png') }}" alt="Oliva dining room">
-    </div>
-  </div>
-</section>
+    <style>
+      #menu .dishes-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 408px));
+        justify-content: space-between;
+        gap: 32px 24px;
+        align-items: start;
+      }
 
-<section id="reserve" class="sec narrow"><h2>Make yourself at home.</h2><p class="sub">A catch-up, a celebration, or just because. There is a table for every occasion.</p>
-{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
-<form method="post" action="{{ url_for('reserve') }}" class="card wide"><label>Your name<input name="name" required></label><label>Phone<input name="phone" required></label><label>Email<input name="email" type="email" required></label>
-<label>Party size<select name="party_size">{% for n in range(1,9) %}<option value="{{ n }}" {{ 'selected' if n==2 }}>{{ n }} guest{{ 's' if n>1 }}</option>{% endfor %}</select></label>
-<label>Date<input name="res_date" type="date" min="{{ min_date }}" required></label><label>Time<select name="res_time">{% for s in slots %}<option {{ 'selected' if s=='19:00' }}>{{ s }}</option>{% endfor %}</select></label>
-<button class="btn">Find a table</button></form></section>
-<footer id="visit"><div><div class="logo">oliva</div><p>Mediterranean soul. Neighborhood heart.</p></div><div><b>Come by</b><p>9th Street, Maadi, Cairo<br>hello@oliva.example</p></div>
-<div><b>Stay a little longer</b><p>Tuesday to Thursday 5 to 10 pm<br>Friday to Sunday 12 to 11 pm<br>Monday we rest</p></div></footer></body></html>
+      #menu .dish {
+        width: 100%;
+        max-width: 408px;
+        min-height: 455px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .dish img.dish-img,
+      .dish .ph {
+        width: 100%;
+        height: 294px;
+        object-fit: cover;
+        border-radius: 2px;
+        display: block;
+        margin-bottom: 14px;
+      }
+
+      .dish .dl {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+      }
+
+      .dish .dl b {
+        font-family: 'Inter', sans-serif;
+        font-size: 15px;
+        font-weight: 500;
+        color: #1b241f;
+      }
+
+      .dish .dl span {
+        font-family: 'Inter', sans-serif;
+        font-size: 13.5px;
+        white-space: nowrap;
+        color: #1b241f;
+      }
+
+      .dish p {
+        margin: 6px 0 0;
+        font-family: 'Inter', sans-serif;
+        font-size: 13px;
+        line-height: 1.5;
+        opacity: 0.75;
+        color: #1b241f;
+      }
+
+      .hero .plate img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 4px;
+        display: block;
+      }
+
+      @media (max-width: 1100px) {
+        #menu .dishes-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          justify-content: stretch;
+        }
+
+        #menu .dish {
+          max-width: 100%;
+          min-height: auto;
+        }
+      }
+
+      @media (max-width: 650px) {
+        #menu .dishes-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .band-split {
+        background: #1f382b;
+        color: #f5f2e9;
+        padding: 64px 7%;
+      }
+
+      .band-inner {
+        max-width: 1240px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 48px;
+        align-items: center;
+      }
+
+      .band-kicker {
+        font-family: 'Inter', sans-serif;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        opacity: 0.75;
+        margin-bottom: 14px;
+      }
+
+      .band-split h2 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(42px, 5vw, 65px);
+        line-height: 1.05;
+        font-weight: 500;
+        margin: 0 0 18px;
+        color: #f5f2e9;
+      }
+
+      .band-lead {
+        font-family: 'Inter', sans-serif;
+        font-size: 16px;
+        font-weight: 500;
+        margin: 0 0 14px;
+        color: #f5f2e9;
+      }
+
+      .band-copy {
+        font-family: 'Inter', sans-serif;
+        font-size: 15px;
+        line-height: 1.55;
+        opacity: 0.88;
+        max-width: 510px;
+        margin: 0 0 24px;
+      }
+
+      .band-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #f5f2e9;
+        text-decoration: none;
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        border-bottom: 1px solid rgba(245, 242, 233, 0.45);
+        padding-bottom: 4px;
+      }
+
+      .band-link:hover {
+        border-color: #f5f2e9;
+      }
+
+      .band-media img {
+        width: 100%;
+        max-width: 588px;
+        height: 510px;
+        object-fit: cover;
+        display: block;
+        margin-left: auto;
+        border-radius: 2px;
+      }
+
+      @media (max-width: 900px) {
+        .band-inner {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .band-media img {
+          height: 320px;
+          margin: 0 auto;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="pub">
+    <header class="nav">
+      <a class="logo dark" href="#">oliva</a>
+      <nav>
+        <a href="#menu">Menu</a>
+        <a href="#reserve">Reserve</a>
+        <a href="#visit">Visit us</a>
+      </nav>
+      <a class="btn" href="{{ url_for('login') }}">Staff login</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Good food.<br>Better company.</h1>
+        <p>A little Mediterranean soul, right in the heart of the city. Gather around for honest food and moments that linger.</p>
+        <a class="btn" href="#menu">Explore our menu</a>
+        <a class="btn ghost" href="#reserve">Book a table</a>
+      </div>
+      <div class="plate">
+        <img src="{{ url_for('static', filename='images/Burrata with heirloom tomatoes.png') }}" alt="Burrata with heirloom tomatoes">
+      </div>
+    </section>
+
+    <div class="strip">
+      <i>Rooted in the Mediterranean</i>
+      <span>Seasonal and local</span>
+      <span>Made from scratch</span>
+      <span>Always welcoming</span>
+    </div>
+
+    <section id="menu" class="sec">
+      <h2>A season worth savoring.</h2>
+      <div class="dishes-grid">
+        {% set jpeg_dishes = ['Olive oil cake', 'Vanilla panna cotta'] %}
+        {% for cat, items in menu.items() if items %}
+          {% for i in items %}
+            <div class="dish">
+              {% set ext = '.jpeg' if i.name in jpeg_dishes else '.png' %}
+              {% set img_name = i.image_url if i.image_url is defined and i.image_url else (i.name ~ ext) %}
+              <img class="dish-img" src="{{ url_for('static', filename='images/' ~ img_name) }}" alt="{{ i.name }}">
+              <div class="dl">
+                <b>{{ i.name }}</b>
+                <span>EGP {{ '%.0f'|format(i.price) }}</span>
+              </div>
+              <p>{{ i.description }}</p>
+            </div>
+          {% endfor %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="band-split">
+      <div class="band-inner">
+        <div>
+          <div class="band-kicker">A PLACE AT OUR TABLE</div>
+          <h2>Some things are better shared.</h2>
+          <p class="band-lead">Long lunches. One more glass. A table that always has room.</p>
+          <p class="band-copy">At Oliva, we bring the easy generosity of the Mediterranean to your neighborhood — with seasonal plates, thoughtful wines, and a genuine love of looking after people.</p>
+          <a class="band-link" href="#reserve">Get to know us &#8599;</a>
+        </div>
+        <div class="band-media">
+          <img src="{{ url_for('static', filename='images/Sunlit restaurant interior.png') }}" alt="Oliva dining room">
+        </div>
+      </div>
+    </section>
+
+    <section id="reserve" class="sec narrow">
+      <h2>Make yourself at home.</h2>
+      <p class="sub">A catch-up, a celebration, or just because. There is a table for every occasion.</p>
+
+      {% for m in get_flashed_messages() %}
+        <div class="flash">{{ m }}</div>
+      {% endfor %}
+
+      <form method="post" action="{{ url_for('reserve') }}" class="card wide">
+        <label>Your name
+          <input name="name" required>
+        </label>
+        <label>Phone
+          <input name="phone" required>
+        </label>
+        <label>Email
+          <input name="email" type="email" required>
+        </label>
+        <label>Party size
+          <select name="party_size">
+            {% for n in range(1,9) %}
+              <option value="{{ n }}" {{ 'selected' if n==2 }}>{{ n }} guest{{ 's' if n>1 }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Date
+          <input name="res_date" type="date" min="{{ min_date }}" required>
+        </label>
+        <label>Time
+          <select name="res_time">
+            {% for s in slots %}
+              <option {{ 'selected' if s=='19:00' }}>{{ s }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <button class="btn">Find a table</button>
+      </form>
+    </section>
+
+    <footer id="visit">
+      <div>
+        <div class="logo">oliva</div>
+        <p>Mediterranean soul. Neighborhood heart.</p>
+      </div>
+      <div>
+        <b>Come by</b>
+        <p>9th Street, Maadi, Cairo<br>hello@oliva.example</p>
+      </div>
+      <div>
+        <b>Stay a little longer</b>
+        <p>Tuesday to Thursday 5 to 10 pm<br>Friday to Sunday 12 to 11 pm<br>Monday we rest</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,6 +1,40 @@
-{% extends "base.html" %}{% block c %}
-<h1>Reports</h1><p class="sub">Managerial and business reports, straight from the database.</p>
-{% for g, L in data.items() %}<h2>{{ g }}</h2>{% for t, rows in L %}<h3>{{ t }}</h3>
-<div class="wrap"><table>{% if rows %}<thead><tr>{% for k in rows[0] %}<th>{{ k|replace('_',' ')|title }}</th>{% endfor %}</tr></thead>
-<tbody>{% for r in rows %}<tr>{% for v in r.values() %}<td>{{ v|fmt }}</td>{% endfor %}</tr>{% endfor %}</tbody>{% else %}<tr><td>No data yet.</td></tr>{% endif %}</table></div>{% endfor %}{% endfor %}
+{% extends "base.html" %}
+
+{% block c %}
+  <h1>Reports</h1>
+  <p class="sub">Managerial and business reports, straight from the database.</p>
+
+  {% for g, L in data.items() %}
+    <h2>{{ g }}</h2>
+
+    {% for t, rows in L %}
+      <h3>{{ t }}</h3>
+      <div class="wrap">
+        <table>
+          {% if rows %}
+            <thead>
+              <tr>
+                {% for k in rows[0] %}
+                  <th>{{ k|replace('_',' ')|title }}</th>
+                {% endfor %}
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in rows %}
+                <tr>
+                  {% for v in r.values() %}
+                    <td>{{ v|fmt }}</td>
+                  {% endfor %}
+                </tr>
+              {% endfor %}
+            </tbody>
+          {% else %}
+            <tr>
+              <td>No data yet.</td>
+            </tr>
+          {% endif %}
+        </table>
+      </div>
+    {% endfor %}
+  {% endfor %}
 {% endblock %}

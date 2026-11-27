@@ -1,12 +1,44 @@
-{% extends "base.html" %}{% block c %}
-<h1>{{ 'Edit' if row else 'New' }} {{ e.title|lower }}</h1><p class="sub">Fill in the details and save.</p>
-<form method="post" action="{{ url_for('save', n=n) }}" class="card">
-{% if row %}<input type="hidden" name="pk" value="{{ row[e.pk] }}">{% endif %}
-{% for f in e.fields %}<label>{{ f[1] }}
-{% if f[2]=='fk' %}<select name="{{ f[0] }}" {{ 'required' if f[0]!='customer_id' }}><option value="">{{ 'None (walk-in)' if f[0]=='customer_id' else 'Choose...' }}</option>
-{% for o in fk[f[0]] %}<option value="{{ o.i }}" {{ 'selected' if row.get(f[0])==o.i }}>{{ o.l }}</option>{% endfor %}</select>
-{% elif f[2] is not string %}<select name="{{ f[0] }}">{% for o in f[2] %}<option {{ 'selected' if row.get(f[0])==o }}>{{ o }}</option>{% endfor %}</select>
-{% else %}<input name="{{ f[0] }}" type="{{ f[2] }}" {{ 'step=any' if f[2]=='number' }} value="{{ row.get(f[0])|val }}" required>{% endif %}</label>{% endfor %}
-<div class="row"><button class="btn">Save</button><a class="btn ghost" href="{{ url_for('lst', n=n) }}">Cancel</a></div></form>
-{% if row %}<form method="post" action="{{ url_for('delete', n=n, i=row[e.pk]) }}" onsubmit="return confirm('Delete this record?')"><button class="btn danger">Delete</button></form>{% endif %}
+{% extends "base.html" %}
+
+{% block c %}
+  <h1>{{ 'Edit' if row else 'New' }} {{ e.title|lower }}</h1>
+  <p class="sub">Fill in the details and save.</p>
+
+  <form method="post" action="{{ url_for('save', n=n) }}" class="card">
+    {% if row %}
+      <input type="hidden" name="pk" value="{{ row[e.pk] }}">
+    {% endif %}
+
+    {% for f in e.fields %}
+      <label>{{ f[1] }}
+        {% if f[2]=='fk' %}
+          <select name="{{ f[0] }}" {{ 'required' if f[0]!='customer_id' }}>
+            <option value="">{{ 'None (walk-in)' if f[0]=='customer_id' else 'Choose...' }}</option>
+            {% for o in fk[f[0]] %}
+              <option value="{{ o.i }}" {{ 'selected' if row.get(f[0])==o.i }}>{{ o.l }}</option>
+            {% endfor %}
+          </select>
+        {% elif f[2] is not string %}
+          <select name="{{ f[0] }}">
+            {% for o in f[2] %}
+              <option {{ 'selected' if row.get(f[0])==o }}>{{ o }}</option>
+            {% endfor %}
+          </select>
+        {% else %}
+          <input name="{{ f[0] }}" type="{{ f[2] }}" {{ 'step=any' if f[2]=='number' }} value="{{ row.get(f[0])|val }}" required>
+        {% endif %}
+      </label>
+    {% endfor %}
+
+    <div class="row">
+      <button class="btn">Save</button>
+      <a class="btn ghost" href="{{ url_for('lst', n=n) }}">Cancel</a>
+    </div>
+  </form>
+
+  {% if row %}
+    <form method="post" action="{{ url_for('delete', n=n, i=row[e.pk]) }}" onsubmit="return confirm('Delete this record?')">
+      <button class="btn danger">Delete</button>
+    </form>
+  {% endif %}
 {% endblock %}

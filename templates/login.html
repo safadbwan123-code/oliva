@@ -1,7 +1,31 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Staff login - Oliva</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body class="pub center">
-<form method="post" class="card login"><div class="logo dark">oliva</div><p class="sub">Sign in to manage the restaurant.</p>
-{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
-<label>Username<input name="username" required autofocus></label><label>Password<input name="password" type="password" required></label>
-<button class="btn">Sign in</button><a href="{{ url_for('home') }}">Back to the website</a></form></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Staff login - Oliva</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body class="pub center">
+    <form method="post" class="card login">
+      <div class="logo dark">oliva</div>
+      <p class="sub">Sign in to manage the restaurant.</p>
+
+      {% for m in get_flashed_messages() %}
+        <div class="flash">{{ m }}</div>
+      {% endfor %}
+
+      <label>Username
+        <input name="username" required autofocus>
+      </label>
+
+      <label>Password
+        <input name="password" type="password" required>
+      </label>
+
+      <button class="btn">Sign in</button>
+      <a href="{{ url_for('home') }}">Back to the website</a>
+    </form>
+  </body>
+</html>
